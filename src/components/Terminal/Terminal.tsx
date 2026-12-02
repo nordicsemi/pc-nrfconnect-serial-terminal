@@ -9,7 +9,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useResizeDetector } from 'react-resize-detector';
 import { logger } from '@nordicsemiconductor/pc-nrfconnect-shared';
 import ansiEscapes from 'ansi-escapes';
-import { clipboard } from 'electron';
 import { writeFile } from 'fs/promises';
 import { XTerm } from 'xterm-for-react';
 
@@ -293,7 +292,7 @@ export default ({
     }
 
     useEffect(() => {
-        const onMouseClick = (e: MouseEvent) => {
+        const onMouseClick = async (e: MouseEvent) => {
             const isMiddleMouseClick = e.button === 1;
 
             if (!isMiddleMouseClick) return;
@@ -307,12 +306,12 @@ export default ({
 
             const textToPaste = hasSelection
                 ? selectedText
-                : clipboard.readText('clipboard');
+                : await navigator.clipboard.readText();
 
             if (!textToPaste) return;
 
             if (selectedText && hasSelection) {
-                clipboard.writeText(selectedText, 'clipboard');
+                await navigator.clipboard.writeText(selectedText);
                 xtermRef.current?.terminal.clearSelection();
             }
 
@@ -375,16 +374,31 @@ export default ({
                 switch (event.code) {
                     case 'KeyC':
                         if (hasSelection) {
-                            clipboard.writeText(selection.trim(), 'clipboard');
-                            xtermRef.current?.terminal.clearSelection();
+                            navigator.clipboard
+                                .writeText(selection.trim())
+                                .then(() => {
+                                    xtermRef.current?.terminal.clearSelection();
+                                })
+                                .catch(err => {
+                                    logger.error('Failed to paste text: ', err);
+                                });
+
                             event.preventDefault();
                         }
                         return !hasSelection;
                     case 'KeyV':
                         if (!lineMode) {
-                            handleUserInputShellMode(
-                                clipboard.readText('clipboard'),
-                            );
+                            navigator.clipboard
+                                .readText()
+                                .then(text => {
+                                    handleUserInputShellMode(text);
+                                })
+                                .catch(err => {
+                                    logger.error(
+                                        'Failed to get clipboard text: ',
+                                        err,
+                                    );
+                                });
                             event.preventDefault();
                         }
                         return false;

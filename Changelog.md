@@ -1,3 +1,10 @@
+## Unreleased
+
+### Changed
+
+- Made the application compatible with the upcoming major release of nRF Connect
+  for Desktop.
+
 ## 1.6.6 - 2026-12-01
 
 ### Added
