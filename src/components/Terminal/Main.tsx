@@ -18,6 +18,7 @@ import {
     setSerialPort,
     updateSerialOptions,
 } from '../../features/terminal/terminalSlice';
+import useContinuousLog from '../../hooks/useContinuousLog';
 import Terminal from './Terminal';
 
 export default ({ active }: PaneProps) => {
@@ -27,6 +28,8 @@ export default ({ active }: PaneProps) => {
     const lineEnding = useSelector(getLineEnding);
     const lineMode = useSelector(getLineMode);
     const clearOnSend = useSelector(getClearOnSend);
+
+    useContinuousLog(serialPort);
 
     const onDataWritten = useCallback(
         (listener: (data: Uint8Array) => void) => {

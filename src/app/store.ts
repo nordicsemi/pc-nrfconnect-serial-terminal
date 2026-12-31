@@ -15,6 +15,7 @@ interface StoreSchema {
     pathToHistoryFile: string;
     maxNumberOfLinesInHistoryFile: number;
     scrollback: number;
+    removeEscapeCodes: boolean;
 }
 
 const store = getPersistentStore<StoreSchema>({
@@ -57,3 +58,8 @@ export const setMaxNumberOfLinesInHistoryFile = (size: number) => {
 };
 
 export const [getScrollback, setScrollback] = fromStore('scrollback', 1000);
+
+export const [getRemoveEscapeCodes, setRemoveEscapeCodes] = fromStore(
+    'removeEscapeCodes',
+    true,
+);

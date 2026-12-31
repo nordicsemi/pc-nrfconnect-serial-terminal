@@ -1,5 +1,10 @@
 ## Unreleased
 
+### Added
+
+- Continuous logging: Write all sent and received data to a file while it
+  arrives.
+
 ### Changed
 
 - Made the application compatible with the upcoming major release of nRF Connect

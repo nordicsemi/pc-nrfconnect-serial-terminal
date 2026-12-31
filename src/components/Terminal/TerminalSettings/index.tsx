@@ -20,6 +20,7 @@ import { selectedSerialNumber } from '@nordicsemiconductor/pc-nrfconnect-shared/
 
 import {
     getClearOnSend,
+    getContinuousLogFilePath,
     getEchoOnShell,
     getLineEnding,
     getLineMode,
@@ -32,6 +33,7 @@ import {
     setLineMode,
 } from '../../../features/terminal/terminalSlice';
 import { convertToDropDownItems } from '../../../utils/dataConstructors';
+import ContinuousLog from './ContinuousLog';
 import ExportLog from './ExportLog';
 
 export default () => {
@@ -46,6 +48,7 @@ export default () => {
     const echoOnShell = useSelector(getEchoOnShell);
 
     const lineMode = useSelector(getLineMode);
+    const isContinuousLogActive = useSelector(getContinuousLogFilePath) != null;
 
     const dispatch = useDispatch();
 
@@ -192,8 +195,22 @@ export default () => {
                     />
                 )}
             </Group>
-            <Group collapsible heading="Write to file">
+            <Group
+                collapsible
+                heading={
+                    <>
+                        Write to file
+                        {isContinuousLogActive && (
+                            <span
+                                className="mdi mdi-record tw-ml-1 tw-text-red"
+                                title="Continuous logging is active"
+                            />
+                        )}
+                    </>
+                }
+            >
                 <ExportLog />
+                <ContinuousLog />
             </Group>
         </>
     );
