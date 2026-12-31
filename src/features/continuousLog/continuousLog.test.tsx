@@ -45,6 +45,7 @@ import {
     setSerialPort,
 } from '../terminal/terminalSlice';
 import {
+    getContinuousLogSize,
     MAX_PENDING_BYTES,
     startContinuousLog,
     stopContinuousLog,
@@ -207,6 +208,7 @@ describe('continuous log', () => {
         receive('before ');
         dispatch(startContinuousLog(filePath));
         receive('during');
+        await waitFor(() => expect(getContinuousLogSize()).toBe(6));
         dispatch(stopContinuousLog());
         receive(' after');
 
@@ -390,12 +392,18 @@ describe('continuous log', () => {
         jest.mocked(selectLogFile).mockResolvedValueOnce(filePath);
         fireEvent.click(screen.getByText('Start continuous logging'));
         expect(await screen.findByText('log.txt')).toBeInTheDocument();
+        expect(
+            await screen.findByText(/^Estimated space limit/),
+        ).toBeInTheDocument();
         expect(activeFilePath()).toBe(filePath);
         expect(toggle).toBeDisabled();
 
         fireEvent.click(screen.getByText('Stop continuous logging'));
         expect(activeFilePath()).toBeUndefined();
         expect(screen.queryByText('log.txt')).not.toBeInTheDocument();
+        expect(
+            screen.queryByText(/^Estimated space limit/),
+        ).not.toBeInTheDocument();
         expect(toggle).toBeEnabled();
     });
 });

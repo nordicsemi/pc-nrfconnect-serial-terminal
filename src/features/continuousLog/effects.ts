@@ -64,6 +64,8 @@ export const stopContinuousLog = (): AppThunk<RootState> => dispatch => {
     logger.info('Stopped continuous logging');
 };
 
+export const getContinuousLogSize = () => activeLog?.stream.bytesWritten ?? 0;
+
 export const writeToContinuousLog =
     (data: string | Uint8Array): AppThunk<RootState> =>
     dispatch => {

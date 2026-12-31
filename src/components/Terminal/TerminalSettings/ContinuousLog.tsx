@@ -23,6 +23,7 @@ import {
     setRemoveEscapeCodes,
 } from '../../../features/terminal/terminalSlice';
 import selectLogFile from '../../../utils/selectLogFile';
+import StorageEstimate from './StorageEstimate';
 
 export default () => {
     const dispatch = useDispatch();
@@ -47,15 +48,18 @@ export default () => {
                 large={false}
             />
             {activeFilePath && (
-                <div
-                    title={activeFilePath}
-                    className="tw-flex tw-justify-center tw-text-xs"
-                >
-                    <FileLink
-                        label={basename(activeFilePath)}
-                        fileLocation={activeFilePath}
-                    />
-                </div>
+                <>
+                    <div
+                        title={activeFilePath}
+                        className="tw-flex tw-justify-center tw-text-xs"
+                    >
+                        <FileLink
+                            label={basename(activeFilePath)}
+                            fileLocation={activeFilePath}
+                        />
+                    </div>
+                    <StorageEstimate filePath={activeFilePath} />
+                </>
             )}
             <Toggle
                 title="Toggle this option on to remove ANSI escape codes, for example for colors, from the continuous log. Toggle this option off to write the received data exactly as the device sends it. This cannot be changed while logging."

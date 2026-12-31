@@ -79,8 +79,11 @@ Use the **Start continuous logging** button to write all data to a file as it is
 
 * Logging continues in the same file when you disconnect, reconnect, or select another device, until you click **Stop continuous logging** or close the app. Click the file name below the button to open the file. If the file cannot be written, logging stops and the error is shown in the **Log** panel.
 * ANSI escape codes, for example for colors, are removed from the received data. Toggle off **Remove ANSI escape codes** before you start logging to write the received data exactly as the device sends it. You can then view the log with colors in a terminal or an editor that supports ANSI escape codes.
+* An estimate shows how long you can continue logging until the disk is full. It is based on the available disk space and the average amount of data in the last 10 minutes.
 * Commands sent in Line mode are written with a ">" prefix. In Shell mode, commands are written once: either as echoed by the device or, if **Device controls echo** is toggled off, as you type them.
 * While logging is active, a red dot is shown next to the **Write to file** heading and the computer does not go to sleep automatically.
+
+![Write to file section while logging](./screenshots/serial_term_ui_continuous_logging.png "Write to file section while logging")
 
 ## Terminal tab
 
