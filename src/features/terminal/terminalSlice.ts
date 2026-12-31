@@ -13,7 +13,9 @@ import type { AutoDetectTypes } from '@serialport/bindings-cpp';
 import type { SerialPortOpenOptions } from 'serialport';
 
 import {
+    getRemoveEscapeCodes as getPersistedRemoveEscapeCodes,
     getScrollback as getPersistedScrollback,
+    setRemoveEscapeCodes as persistRemoveEscapeCodes,
     setScrollback as persistScrollback,
 } from '../../app/store';
 import type { RootState } from '../../appReducer';
@@ -34,6 +36,8 @@ interface TerminalState {
     showOverwriteDialog: boolean;
     scrollback: number;
     writeLogToFile?: WriteToFileAction;
+    continuousLogFilePath?: string;
+    removeEscapeCodes: boolean;
 }
 
 const initialState: TerminalState = {
@@ -49,6 +53,7 @@ const initialState: TerminalState = {
     echoOnShell: true,
     showOverwriteDialog: false,
     scrollback: getPersistedScrollback(), // Load from persistent storage
+    removeEscapeCodes: getPersistedRemoveEscapeCodes(),
 };
 
 const cleanUndefined = <T>(obj: T) => JSON.parse(JSON.stringify(obj));
@@ -123,6 +128,15 @@ const terminalSlice = createSlice({
         clearWriteLogToFile: state => {
             state.writeLogToFile = undefined;
         },
+        setContinuousLogFilePath: (
+            state,
+            { payload: filePath }: PayloadAction<string | undefined>,
+        ) => {
+            state.continuousLogFilePath = filePath;
+        },
+        setRemoveEscapeCodes: (state, action: PayloadAction<boolean>) => {
+            state.removeEscapeCodes = action.payload;
+        },
     },
 });
 
@@ -145,12 +159,23 @@ export const getScrollback = (state: RootState) =>
     state.app.terminal.scrollback;
 export const getWriteLogToFile = (state: RootState) =>
     state.app.terminal.writeLogToFile;
+export const getContinuousLogFilePath = (state: RootState) =>
+    state.app.terminal.continuousLogFilePath;
+export const getRemoveEscapeCodes = (state: RootState) =>
+    state.app.terminal.removeEscapeCodes;
 
 export const setActiveScrollback =
     (scrollback: number): AppThunk<RootState> =>
     dipatch => {
         dipatch(terminalSlice.actions.setScrollback(scrollback));
         persistScrollback(scrollback);
+    };
+
+export const setRemoveEscapeCodes =
+    (removeEscapeCodes: boolean): AppThunk<RootState> =>
+    dispatch => {
+        dispatch(terminalSlice.actions.setRemoveEscapeCodes(removeEscapeCodes));
+        persistRemoveEscapeCodes(removeEscapeCodes);
     };
 
 export const {
@@ -166,5 +191,6 @@ export const {
     setShowOverwriteDialog,
     setWriteLogToFile,
     clearWriteLogToFile,
+    setContinuousLogFilePath,
 } = terminalSlice.actions;
 export default terminalSlice.reducer;

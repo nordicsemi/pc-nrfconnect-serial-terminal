@@ -72,6 +72,9 @@ general_app_features:
   - id: save_terminal_session_to_file
     name: Save terminal session to file
     description: Save the terminal session output to a file
+  - id: continuous_logging
+    name: Continuous logging
+    description: Continuously write all sent and received data to a file, also when the device reconnects, optionally without ANSI escape codes
   - id: configure_xterm_scrollback_buffer
     name: Configure XTerm scrollback buffer
     description: Set the scrollback buffer size for console output, persisted between sessions
